@@ -1,0 +1,168 @@
+// ───────────────────────────────────────────────────────────────────────────
+// 치의학 도메인 핵심 타입 정의
+// ───────────────────────────────────────────────────────────────────────────
+
+/** 치열: 영구치(permanent) / 유치(primary, 乳齒) */
+export type Dentition = 'permanent' | 'primary'
+
+/** 사분악(quadrant): 상악우(UR) · 상악좌(UL) · 하악좌(LL) · 하악우(LR) */
+export type Quadrant = 'UR' | 'UL' | 'LL' | 'LR'
+
+/** 악궁: 상악(maxillary) / 하악(mandibular) */
+export type Arch = 'maxillary' | 'mandibular'
+
+/** 좌우 */
+export type Side = 'right' | 'left'
+
+/** 치아 종류 */
+export type ToothType = 'incisor' | 'canine' | 'premolar' | 'molar'
+
+/** 치면(surface) 키 */
+export type SurfaceKey =
+  | 'mesial'
+  | 'distal'
+  | 'buccal'
+  | 'labial'
+  | 'lingual'
+  | 'palatal'
+  | 'occlusal'
+  | 'incisal'
+
+/** 개별 치아 정의 */
+export interface Tooth {
+  /** FDI(ISO 3950) 두 자리 표기, 예: "11" */
+  fdi: string
+  /** Universal Numbering System (영구치 1–32, 유치 A–T) */
+  universal: string
+  /** Palmer 표기의 숫자/문자 (영구치 1–8, 유치 A–E) */
+  palmer: string
+  quadrant: Quadrant
+  arch: Arch
+  side: Side
+  /** 정중선에서의 위치 (영구치 1–8, 유치 1–5) */
+  position: number
+  type: ToothType
+  /** 세부 명칭(한글), 예: "중절치" */
+  subtype: string
+  /** 전체 한글 명칭, 예: "상악 우측 중절치" */
+  nameKo: string
+  /** 영문 명칭, 예: "Maxillary Right Central Incisor" */
+  nameEn: string
+  /** 한자 표기 */
+  hanja?: string
+  dentition: Dentition
+  /** 평균 치근 수 */
+  roots: number
+  /** 치근 명칭 */
+  rootNames?: string[]
+  /** 평균 교두(cusp) 수 */
+  cusps: number
+  /** 근관(root canal) 정보 */
+  canals?: string
+  /** 해당 치아에 존재하는 치면 */
+  surfaces: SurfaceKey[]
+  /** 맹출 시기 */
+  eruption: string
+  /** 치근 완성 시기 */
+  rootCompletion?: string
+  /** 특이사항 */
+  notes?: string
+}
+
+/** 치식도(odontogram)에서 치아에 표시 가능한 임상 상태 */
+export interface ToothCondition {
+  key: string
+  label: string
+  shortLabel: string
+  description: string
+  /** 표시 색상(hex) */
+  color: string
+  /** 글자/대비 색상 */
+  textColor: string
+  /** 치아 전체에 적용되는지(true) 혹은 치면 단위인지(false) */
+  wholeTooth: boolean
+  category: 'normal' | 'pathology' | 'restoration' | 'prosthetic' | 'surgical' | 'preventive'
+}
+
+/** 치아 구조(조직) */
+export interface ToothStructure {
+  key: string
+  nameKo: string
+  nameEn: string
+  hanja?: string
+  description: string
+  details: string[]
+  region: 'crown' | 'root' | 'both' | 'periodontium'
+}
+
+/** 치면 정의 */
+export interface SurfaceDef {
+  key: SurfaceKey
+  nameKo: string
+  nameEn: string
+  hanja?: string
+  description: string
+  appliesTo: ('anterior' | 'posterior')[]
+}
+
+/** 질환 분류 항목 */
+export interface ClassificationItem {
+  label: string
+  description: string
+}
+
+/** 구강 질환 */
+export interface Disease {
+  id: string
+  nameKo: string
+  nameEn: string
+  hanja?: string
+  category: string
+  summary: string
+  causes: string[]
+  symptoms: string[]
+  /** 분류/단계 */
+  classification?: { title: string; items: ClassificationItem[] }
+  treatment: string[]
+  prevention?: string[]
+  severity: 'low' | 'medium' | 'high'
+}
+
+/** 치과 시술/진료 */
+export interface Procedure {
+  id: string
+  nameKo: string
+  nameEn: string
+  category: string
+  summary: string
+  /** 적응증 */
+  indications: string[]
+  /** 시술 단계 */
+  steps: string[]
+  /** 관련 재료/기구 */
+  materials?: string[]
+  /** 주의/합병증 */
+  notes?: string[]
+  /** 연관 치식도 상태 키 */
+  relatedConditions?: string[]
+}
+
+/** 용어집 항목 */
+export interface GlossaryEntry {
+  term: string
+  termEn: string
+  hanja?: string
+  category: string
+  definition: string
+}
+
+/** 퀴즈 문항 */
+export interface QuizQuestion {
+  id: string
+  category: string
+  question: string
+  choices: string[]
+  /** 정답 인덱스 */
+  answer: number
+  explanation: string
+}
