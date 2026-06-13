@@ -8,21 +8,32 @@ import { PROSTHODONTICS } from './06-prosthodontics'
 import { SURGERY } from './07-surgery'
 import { ORTHODONTICS } from './08-orthodontics'
 import { PREVENTIVE } from './09-preventive'
+import { RADIOLOGY } from './10-radiology'
+import { PHARMACOLOGY } from './11-pharmacology'
+import { ORAL_MEDICINE } from './12-oral-medicine'
+import { SPECIAL_CARE } from './13-special-care'
 
 // ───────────────────────────────────────────────────────────────────────────
 // 교재(커리큘럼) 통합 — 과목 목록과 조회·진도 헬퍼
 // ───────────────────────────────────────────────────────────────────────────
 
 export const SUBJECTS: Subject[] = [
+  // 기초
   MORPHOLOGY,
   HISTOLOGY,
+  PHARMACOLOGY,
+  // 임상
   CARIOLOGY,
   PERIODONTOLOGY,
   ENDODONTICS,
   PROSTHODONTICS,
   SURGERY,
   ORTHODONTICS,
+  RADIOLOGY,
+  ORAL_MEDICINE,
+  // 예방·공중
   PREVENTIVE,
+  SPECIAL_CARE,
 ]
 
 export const AREA_ORDER: SubjectArea[] = ['basic', 'clinical', 'public']

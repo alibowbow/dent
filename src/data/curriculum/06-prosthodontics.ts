@@ -138,5 +138,119 @@ export const PROSTHODONTICS: Subject = {
         },
       ],
     },
+    {
+      id: 'preparation-occlusion',
+      title: '지대치 형성·교합과 국소의치',
+      summary: '지대치 형성·변연, 교합양식과 가철성 국소의치(RPD)의 원리를 심화한다.',
+      lessons: [
+        {
+          id: 'tooth-preparation',
+          title: '지대치 형성과 변연',
+          minutes: 8,
+          objectives: [
+            '유지형태·저항형태의 원리를 설명한다.',
+            '변연형태의 종류와 생물학적 폭경의 의미를 이해한다.',
+          ],
+          blocks: [
+            {
+              type: 'definition',
+              items: [
+                { term: '유지형태', en: 'retention form', def: '축방향 탈락 저항. 경사도(taper)가 작고 축면이 길수록 유리.' },
+                { term: '저항형태', en: 'resistance form', def: '측방력에 의한 회전 탈락 저항. box·groove로 부여.' },
+              ],
+            },
+            {
+              type: 'table',
+              caption: '변연형태(margin)',
+              headers: ['형태', '특징·적응'],
+              rows: [
+                ['Chamfer', '주조 수복물에 이상적, 응력 적음, 시멘트 배출 용이'],
+                ['Shoulder(90°)', 'PFM에 사용, 변연 명확·도재 지지'],
+                ['Beveled shoulder', 'PFM, 유지·적합 우수(금속 collar 노출 주의)'],
+                ['Knife edge', '치질 보존, 변연 불분명·주조 어려움'],
+              ],
+            },
+            {
+              type: 'callout',
+              variant: 'key',
+              title: '생물학적 폭경(biologic width)',
+              text: '**접합상피 약 1mm + 결합조직 부착 약 2mm**로, 치조정에서 약 3mm를 확보해야 한다. 수복물 변연이 이를 침범하면 치은 염증·골흡수가 생긴다.',
+            },
+            {
+              type: 'paragraph',
+              text: '금속도재관(PFM)의 금속–도재 결합은 **화학적 결합 + 기계적 결합 + 압축응력**으로 이루어지며, 합금의 열팽창계수가 도재보다 약간 커야 잔류 압축응력으로 결합이 유리하다.',
+            },
+            {
+              type: 'crossref',
+              links: [
+                { to: '/textbook/histology/hard-tissue-histology/pulp-periodontium', label: '치주조직 조직학', desc: '생물학적 폭경의 기초' },
+              ],
+            },
+          ],
+          summary: [
+            '유지형태=축방향 탈락 저항(taper 작게), 저항형태=회전 저항(box·groove).',
+            '변연: chamfer(주조)·shoulder/beveled shoulder(PFM).',
+            '생물학적 폭경(약 3mm) 침범 시 치은염·골흡수.',
+          ],
+          keyTerms: [
+            { term: '생물학적 폭경', en: 'biologic width' },
+            { term: 'chamfer · shoulder' },
+          ],
+          quizCategory: '시술',
+        },
+        {
+          id: 'occlusion-rpd',
+          title: '교합학과 가철성 국소의치',
+          minutes: 9,
+          objectives: [
+            '중심위·중심교합과 3대 교합양식을 구분한다.',
+            'Kennedy 분류와 RPD의 지지·안정·유지 요소를 설명한다.',
+          ],
+          blocks: [
+            {
+              type: 'definition',
+              items: [
+                { term: '중심위', en: 'centric relation', def: '치아 접촉과 무관한, 과두가 관절융기 후방경사면 전상방에 있는 하악의 기준 위치.' },
+                { term: '중심교합', en: 'centric occlusion', def: '하악이 중심위에 있을 때의 교합. 최대교두간접촉위와 일치할 수도 있다.' },
+              ],
+            },
+            {
+              type: 'table',
+              caption: '교합양식',
+              headers: ['양식', '적용'],
+              rows: [
+                ['양측성 균형교합(BBO)', '총의치 — 작업·균형측 모두 접촉으로 안정'],
+                ['군기능(group function)', '자연치 수복 — 작업측 다수 치아 접촉'],
+                ['견치유도(상호보호)', '자연치열 — 측방 시 견치가 구치 이개'],
+              ],
+            },
+            {
+              type: 'list',
+              items: [
+                '**Kennedy 분류** — 무치악 부위에 따른 RPD 분류(I 양측 후방연장, II 편측 후방연장, III 중간 결손, IV 전방 결손).',
+                'RPD의 3대 요소: **지지(rest)·안정(guiding plane 등)·유지(clasp)**.',
+                '임플란트 식립으로 후방연장(Class I/II)을 중간결손(Class III)형으로 전환해 안정성을 높일 수 있다.',
+              ],
+            },
+            {
+              type: 'callout',
+              variant: 'key',
+              title: 'RPI clasp와 후방연장 의치',
+              text: '후방연장 국소의치는 조직 침하로 지대치에 회전력을 준다. **RPI(근심 rest·proximal plate·I-bar)**는 기능 시 I-bar가 빠지며 지대치 스트레스를 줄여(Class 1 → Class 2 lever) 지대치를 보호한다.',
+            },
+          ],
+          summary: [
+            '중심위=과두 기준 위치, 중심교합=중심위에서의 교합.',
+            '교합양식: BBO(총의치)·군기능·견치유도(자연치).',
+            'RPD 3요소(지지·안정·유지), 후방연장은 RPI로 지대치 보호.',
+          ],
+          keyTerms: [
+            { term: '중심위', en: 'centric relation' },
+            { term: 'Kennedy 분류' },
+            { term: 'RPI clasp' },
+          ],
+        },
+      ],
+    },
   ],
 }

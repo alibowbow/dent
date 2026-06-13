@@ -180,6 +180,10 @@ export type FigureKey =
   | 'angle-classification'
   | 'black-classification'
   | 'enamel-structure'
+  | 'cox-pathway'
+  | 'intraoral-projection'
+  | 'tmj-disc'
+  | 'radiation-effects'
 
 /** 단원 본문을 구성하는 콘텐츠 블록(판별 유니온) */
 export type LessonBlock =

@@ -1,12 +1,16 @@
 import {
+  Accessibility,
   Activity,
   Crown,
   Microscope,
   Move,
+  Pill,
+  ScanLine,
   Shapes,
   ShieldAlert,
   ShieldCheck,
   Slice,
+  Stethoscope,
   Syringe,
   type LucideIcon,
 } from 'lucide-react'
@@ -22,6 +26,10 @@ const ICONS: Record<string, LucideIcon> = {
   slice: Slice,
   move: Move,
   'shield-check': ShieldCheck,
+  scan: ScanLine,
+  pill: Pill,
+  stethoscope: Stethoscope,
+  accessibility: Accessibility,
 }
 
 export default function SubjectIcon({ icon, className }: { icon: string; className?: string }) {
