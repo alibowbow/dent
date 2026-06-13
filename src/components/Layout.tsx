@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import {
   Activity,
+  BookMarked,
   BookOpen,
   ClipboardList,
   GraduationCap,
@@ -23,6 +24,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { to: '/', label: '홈', icon: Home, desc: '개요' },
+  { to: '/textbook', label: '교재', icon: BookMarked, desc: '체계적 커리큘럼 학습' },
   { to: '/anatomy', label: '치아 해부학', icon: Layers, desc: '구조·치면·치주' },
   { to: '/teeth', label: '치아 도감', icon: LayoutGrid, desc: '52개 치아 상세' },
   { to: '/notation', label: '치아 표기법', icon: Hash, desc: 'FDI·Universal·Palmer' },
